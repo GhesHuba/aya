@@ -1,0 +1,55 @@
+msgDiv.style.display = 'block';
+            msgDiv.classList.add('pulse-text');
+            
+            let i = 0;
+            function type() {
+                if (i < msg.length) {
+                    msgDiv.innerHTML += msg.charAt(i);
+                    i++;
+                    setTimeout(type, 100);
+                }
+            }
+            type();
+        }
+
+        // نظام الجزيئات المضيئة
+        function initParticles() {
+            const canvas = document.getElementById('particles');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 400;
+            canvas.height = 400;
+            
+            const particles = [];
+            for(let i=0; i<50; i++) {
+                particles.push({
+                    x: Math.random() * 400,
+                    y: Math.random() * 400,
+                    r: Math.random() * 4 + 1,
+                    vX: (Math.random() - 0.5) * 2,
+                    vY: (Math.random() - 0.5) * 2,
+                    color: i % 3 === 0 ? '#f1c40f' : (i % 3 === 1 ? '#2980b9' : '#e67e22')
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, 400, 400);
+                particles.forEach(p => {
+                    p.x += p.vX;
+                    p.y += p.vY;
+                    if(p.x < 0 || p.x > 400) p.vX *= -1;
+                    if(p.y < 0 || p.y > 400) p.vY *= -1;
+                    
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 15;
+                    ctx.shadowColor = p.color;
+                    ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>
